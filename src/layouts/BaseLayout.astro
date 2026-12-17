@@ -23,6 +23,15 @@ const orgJsonLd = JSON.stringify({
   description: 'Productor y exportador de palta Hass y uva Allison con fundo propio en La Libertad, Perú.',
   address: { '@type': 'PostalAddress', addressRegion: 'La Libertad', addressCountry: 'PE' }
 });
+const isHome = Astro.url.pathname === '/';
+// Google toma el nombre del sitio de este dato; sin él muestra el dominio.
+const siteJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Agro Norte Corp',
+  alternateName: ['Agro Norte Corp S.A.C.', 'Agro Norte'],
+  url: new URL('/', Astro.site ?? Astro.url).href
+});
 ---
 
 <!DOCTYPE html>
@@ -39,12 +48,13 @@ const orgJsonLd = JSON.stringify({
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_PE" />
-    <meta property="og:site_name" content="Agro Norte Corp S.A.C." />
+    <meta property="og:site_name" content="Agro Norte Corp" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href={canonical} />
     <script type="application/ld+json" set:html={orgJsonLd} />
+    {isHome && <script type="application/ld+json" set:html={siteJsonLd} />}
   </head>
   <body id="top">
     <Navbar />
