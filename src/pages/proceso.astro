@@ -1,137 +1,117 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import GlassCTA from '../components/GlassCTA.astro';
+import Icon from '../components/Icon.astro';
 import { resolveImages } from '../lib/media';
 
-const images = await resolveImages(['uva']);
-const headerImg = images.uva;
+const images = await resolveImages(['headerProceso', 'orchard', 'irrigation', 'vineyard', 'gallery4', 'farmAerial']);
 
-const fieldSteps = [
+const fases = [
   {
-    num: '01',
-    title: 'Preparación del suelo',
-    desc: 'Análisis de pH, nutrientes y textura. Arado, nivelación y corrección para dejar el terreno listo en Don Jorge.'
+    name: 'En el fundo',
+    intro: 'Todo empieza en la tierra. Preparamos, plantamos, regamos y vigilamos cada lote.',
+    image: images.orchard,
+    steps: [
+      { num: '01', icon: 'layers' as const, title: 'Preparación del suelo', desc: 'Análisis de pH, nutrientes y textura. Nivelación y corrección para dejar el terreno listo.' },
+      { num: '02', icon: 'sprout' as const, title: 'Plantación y cultivo', desc: 'Plantación cuidadosa y seguimiento inicial para un enraizamiento uniforme.' },
+      { num: '03', icon: 'drop' as const, title: 'Riego tecnificado', desc: 'Goteo programado, reservorios propios y control de humedad. Uso responsable del agua.' },
+      { num: '04', icon: 'chart' as const, title: 'Monitoreo de campo', desc: 'Sanidad vegetal, nutrición y desarrollo fenológico, con visitas y reportes del equipo técnico.' }
+    ]
   },
   {
-    num: '02',
-    title: 'Plantación y cultivo',
-    desc: 'Plantas de vivero certificado. Plantación cuidadosa y seguimiento inicial para un enraizamiento uniforme.'
-  },
-  {
-    num: '03',
-    title: 'Riego tecnificado',
-    desc: 'Goteo programado y sensores de humedad. Uso responsable del agua en palta y uva.'
-  },
-  {
-    num: '04',
-    title: 'Monitoreo de campo',
-    desc: 'Sanidad vegetal, nutrición y desarrollo fenológico. Visitas diarias y reportes semanales del equipo técnico.'
-  }
-];
-
-const packingSteps = [
-  {
-    num: '05',
-    title: 'Cosecha selectiva',
-    desc: 'Corte en el punto exacto. Brix, color, calibre y firmeza se revisan antes de cosechar cada fruto o racimo.'
-  },
-  {
-    num: '06',
-    title: 'Selección y calidad',
-    desc: 'Línea óptica y revisión manual. Calibres de exportación y control sanitario según normativa internacional.'
-  },
-  {
-    num: '07',
-    title: 'Cadena de frío',
-    desc: 'Pre-enfriamiento para uva y cámaras controladas para palta. Temperatura rastreada en todo el recorrido.'
-  },
-  {
-    num: '08',
-    title: 'Distribución',
-    desc: 'Logística certificada, envíos marítimos y aéreos, y trazabilidad desde el fundo hasta el destino.'
+    name: 'Cosecha y despacho',
+    intro: 'Cosechamos en el punto exacto y cuidamos la fruta hasta que sube al barco.',
+    image: images.vineyard,
+    steps: [
+      { num: '05', icon: 'scissors' as const, title: 'Cosecha selectiva', desc: 'Corte en el punto exacto. Color, calibre y firmeza se revisan antes de cosechar.' },
+      { num: '06', icon: 'filter' as const, title: 'Selección y calidad', desc: 'Revisión y clasificación por calibres de exportación, piel y sanidad.' },
+      { num: '07', icon: 'snow' as const, title: 'Cadena de frío', desc: 'Pre-enfriamiento para uva y frío controlado para palta durante todo el recorrido.' },
+      { num: '08', icon: 'ship' as const, title: 'Distribución', desc: 'Coordinación logística y trazabilidad desde el fundo hasta el destino.' }
+    ]
   }
 ];
 
 const quality = [
-  { title: 'HACCP', desc: 'Puntos de control críticos en cada etapa' },
-  { title: 'Buenas prácticas', desc: 'BPA y BPM aplicadas en campo y packing' },
-  { title: 'Control Brix', desc: 'Dulzor medido por lote cosechado' },
-  { title: 'Calibres', desc: 'Clasificación por tamaño de mercado' },
-  { title: 'Trazabilidad', desc: 'Lote, fundo y cosecha registrados' },
-  { title: 'Laboratorio', desc: 'Pruebas físico-químicas y microbiológicas' }
+  { icon: 'shield' as const, title: 'Puntos de control', desc: 'Revisión en cada etapa crítica del proceso.' },
+  { icon: 'leaf' as const, title: 'Buenas prácticas', desc: 'Prácticas agrícolas aplicadas en campo.' },
+  { icon: 'sun' as const, title: 'Control de dulzor', desc: 'Brix medido por lote cosechado de uva.' },
+  { icon: 'target' as const, title: 'Calibres', desc: 'Clasificación por tamaño según mercado.' },
+  { icon: 'clipboard' as const, title: 'Trazabilidad', desc: 'Lote, fundo y fecha de cosecha registrados.' },
+  { icon: 'flask' as const, title: 'Materia seca', desc: 'Punto de cosecha de la palta verificado.' }
 ];
 ---
 
-<BaseLayout title="Nuestro Proceso | Agro Norte Corp" description="Proceso productivo de Agro Norte Corp: del fundo a la exportación. Ocho etapas para palta Hass y uva de mesa.">
+<BaseLayout title="Nuestro Proceso | Agro Norte Corp" description="El proceso de Agro Norte Corp, del fundo a la exportación: ocho etapas para palta Hass y uva Allison.">
   <PageHeader
     eyebrow="Nuestro proceso"
     title="Del fundo a tu mesa"
     subtitle="Ocho etapas para palta y uva, con el mismo estándar en Don Jorge 1, 2 y 3."
-    bgImage={headerImg}
+    bgImage={images.headerProceso}
+    stats={[
+      { value: '8 etapas', label: 'Del suelo al puerto' },
+      { value: 'Manual', label: 'Cosecha y selección' },
+      { value: 'Frío', label: 'Continuo hasta el puerto' },
+      { value: 'Por lote', label: 'Trazabilidad' }
+    ]}
   />
 
-  <section class="relative pb-20 md:pb-28 overflow-hidden">
-    <div class="max-w-5xl mx-auto px-5 md:px-8 lg:px-12">
-      <div class="text-center mb-14 md:mb-16 reveal">
-        <span class="section-label">Cómo trabajamos</span>
-        <h2 class="section-title mx-auto max-w-3xl">Un flujo claro, del campo al destino</h2>
-      </div>
-
-      <div class="mb-16">
-        <p class="text-xs font-semibold tracking-[0.22em] uppercase text-olive-600 mb-8">En el fundo</p>
-        <ol class="relative border-l border-olive-200 ml-4 md:ml-5 space-y-8">
-          {fieldSteps.map((step, i) => (
-            <li class="reveal relative pl-10 md:pl-14" data-delay={i * 50}>
-              <span class="absolute -left-[1.15rem] md:-left-[1.35rem] top-0 w-9 h-9 md:w-10 md:h-10 rounded-full bg-olive-700 text-white font-display text-sm font-bold flex items-center justify-center shadow-md shadow-olive-900/20">
-                {step.num}
-              </span>
-              <h3 class="font-display text-2xl md:text-3xl font-semibold text-navy-900 mb-2">{step.title}</h3>
-              <p class="text-navy-700/80 font-light leading-relaxed max-w-2xl">{step.desc}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div class="mb-20">
-        <p class="text-xs font-semibold tracking-[0.22em] uppercase text-olive-600 mb-8">Packing y destino</p>
-        <ol class="relative border-l border-olive-200 ml-4 md:ml-5 space-y-8">
-          {packingSteps.map((step, i) => (
-            <li class="reveal relative pl-10 md:pl-14" data-delay={i * 50}>
-              <span class="absolute -left-[1.15rem] md:-left-[1.35rem] top-0 w-9 h-9 md:w-10 md:h-10 rounded-full bg-olive-700 text-white font-display text-sm font-bold flex items-center justify-center shadow-md shadow-olive-900/20">
-                {step.num}
-              </span>
-              <h3 class="font-display text-2xl md:text-3xl font-semibold text-navy-900 mb-2">{step.title}</h3>
-              <p class="text-navy-700/80 font-light leading-relaxed max-w-2xl">{step.desc}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-
-      <div class="reveal mb-16">
-        <div class="text-center mb-10">
-          <span class="section-label">Control de calidad</span>
-          <h2 class="section-title mx-auto max-w-3xl">La excelencia es la norma</h2>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {quality.map((q, i) => (
-            <div class="reveal-scale p-5 rounded-2xl bg-white border border-navy-900/5 shadow-sm" data-delay={i * 40}>
-              <h4 class="font-semibold text-navy-900 mb-1">{q.title}</h4>
-              <p class="text-navy-700/75 font-light text-sm leading-relaxed">{q.desc}</p>
+  {fases.map((fase, fi) => (
+    <section class:list={['relative section-padding overflow-hidden', fi === 0 ? 'field-light' : 'field-cream']}>
+      <div class="absolute inset-0 bg-rows pointer-events-none"></div>
+      <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16 grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-12 lg:gap-16 items-start">
+        <div class:list={['lg:sticky lg:top-32', fi === 1 && 'lg:order-2']}>
+          <SectionHeading align="left" label={`Fase ${fi + 1}`} title={fase.name} subtitle={fase.intro} />
+          <div class="mt-8 reveal relative rounded-xl overflow-hidden aspect-[4/3] shadow-glass-lg">
+            <img src={fase.image} alt="" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-x-4 bottom-4 glass-dark rounded-lg px-5 py-4 text-white flex items-center gap-3">
+              <Icon name="map" class="w-5 h-5 text-wheat-300" />
+              <span class="text-sm">Imagen real de nuestros fundos en La Libertad</span>
             </div>
+          </div>
+        </div>
+        <ol class="relative space-y-4">
+          <li aria-hidden="true" class="absolute left-[34px] top-8 bottom-8 w-px bg-gradient-to-b from-olive-400 via-wheat-400 to-olive-400"></li>
+          {fase.steps.map((s, i) => (
+            <li class="reveal relative glass glass-hover rounded-xl p-6 md:p-7 flex gap-5" data-delay={i * 90}>
+              <span class="relative z-10 icon-tile !w-11 !h-11"><Icon name={s.icon} class="w-5 h-5" /></span>
+              <div>
+                <p class="text-xs font-bold tracking-[0.2em] text-olive-600 mb-1">ETAPA {s.num}</p>
+                <h3 class="font-display text-2xl md:text-3xl font-semibold text-navy-900 mb-2">{s.title}</h3>
+                <p class="text-navy-700/75 font-light leading-relaxed">{s.desc}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
+    </section>
+  ))}
 
-      <div class="reveal-scale p-8 md:p-10 rounded-3xl bg-navy-950 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-        <div class="max-w-xl">
-          <h3 class="font-display text-2xl md:text-3xl font-semibold mb-2">Estándares de exportación</h3>
-          <p class="text-white/70 font-light">Procesos alineados con mercados de Europa, Norteamérica y Asia.</p>
-        </div>
-        <a href="/productos" class="inline-flex items-center gap-2 px-6 py-3 bg-olive-600 hover:bg-olive-500 text-white text-sm font-semibold uppercase tracking-wider transition-colors">
-          Ver productos
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
+  <section class="relative section-padding overflow-hidden bg-navy-950 text-white">
+    <img src={images.gallery4} alt="" class="absolute inset-0 w-full h-full object-cover opacity-30" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950 via-navy-950/80 to-navy-950"></div>
+    <div class="absolute inset-0 bg-rows-light pointer-events-none"></div>
+    <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16">
+      <SectionHeading dark label="Control de calidad" title='La calidad <em class="accent-gold">es la norma</em>' subtitle="Controles en campo y selección para que cada caja cumpla lo que el mercado espera." />
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {quality.map((q, i) => (
+          <div class="reveal glass-dark glass-hover rounded-xl p-7 flex gap-4" data-delay={i * 70}>
+            <span class="icon-tile-gold"><Icon name={q.icon} class="w-6 h-6" /></span>
+            <div>
+              <h3 class="font-bold text-lg mb-1">{q.title}</h3>
+              <p class="text-white/65 font-light">{q.desc}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   </section>
+
+  <GlassCTA
+    title='Conoce el proceso <em class="accent-gold">en persona</em>'
+    text="Coordina una visita al fundo o pide la ficha de trazabilidad de nuestros lotes."
+    image={images.farmAerial}
+    primary={{ label: 'Solicitar visita', href: '/contacto?asunto=visita' }}
+  />
 </BaseLayout>

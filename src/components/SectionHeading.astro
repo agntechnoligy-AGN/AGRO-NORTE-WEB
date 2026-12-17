@@ -1,0 +1,26 @@
+---
+/**
+ * Encabezado de sección. El título admite HTML para resaltar palabras:
+ * title='Del campo <em class="accent">a tu mesa</em>'
+ */
+export interface Props {
+  label: string;
+  title: string;
+  subtitle?: string;
+  align?: 'left' | 'center';
+  dark?: boolean;
+  class?: string;
+}
+const { label, title, subtitle, align = 'left', dark = false, class: className = '' } = Astro.props;
+const center = align === 'center';
+---
+
+<div class:list={['reveal', center ? 'text-center mx-auto max-w-4xl' : 'max-w-4xl', className]}>
+  <span class:list={['section-label', dark && 'section-label-dark']}>{label}</span>
+  <h2 class:list={[dark ? 'section-title-dark' : 'section-title', 'text-balance']} set:html={title} />
+  {subtitle && (
+    <p class:list={['mt-6 text-lg md:text-xl font-light leading-relaxed', dark ? 'text-white/70' : 'text-navy-700/80', center && 'mx-auto max-w-2xl']}>
+      {subtitle}
+    </p>
+  )}
+</div>

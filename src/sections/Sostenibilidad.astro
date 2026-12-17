@@ -1,81 +1,57 @@
 ---
 import { resolveImages } from '../lib/media';
-const images = await resolveImages();
-const bgImage = images.farmAerial;
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 
-const sustainabilityItems = [
-  {
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-7 h-7">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
-    </svg>`,
-    title: 'Uso eficiente del agua',
-    desc: 'Sistemas de riego tecnificado que optimizan el recurso hídrico.'
-  },
-  {
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-7 h-7">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-    </svg>`,
-    title: 'Cuidado del suelo',
-    desc: 'Prácticas regenerativas para mantener la fertilidad natural.'
-  },
-  {
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-7 h-7">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L12 22M12 2C8 6 6 10 6 14C6 18 9 22 12 22M12 2C16 6 18 10 18 14C18 18 15 22 12 22M4 12C8 10 16 10 20 12"/>
-    </svg>`,
-    title: 'Manejo responsable',
-    desc: 'Cultivos gestionados bajo prácticas agrícolas sostenibles.'
-  },
-  {
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-7 h-7">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-    </svg>`,
-    title: 'Tecnología agrícola',
-    desc: 'Innovación y monitoreo digital para una producción precisa.'
-  },
-  {
-    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-7 h-7">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
-    </svg>`,
-    title: 'Bienestar del equipo',
-    desc: 'Condiciones justas y desarrollo para nuestros colaboradores.'
-  }
+const images = await resolveImages(['irrigation', 'headerSostenibilidad']);
+
+const items = [
+  { icon: 'drop' as const, title: 'Uso eficiente del agua', text: 'Riego tecnificado y reservorios propios que optimizan el recurso hídrico.' },
+  { icon: 'layers' as const, title: 'Cuidado del suelo', text: 'Prácticas que mantienen la fertilidad natural del terreno.' },
+  { icon: 'leaf' as const, title: 'Manejo responsable', text: 'Cultivos gestionados bajo buenas prácticas agrícolas.' },
+  { icon: 'cpu' as const, title: 'Tecnología agrícola', text: 'Monitoreo para decisiones precisas en riego y nutrición.' },
+  { icon: 'users' as const, title: 'Bienestar del equipo', text: 'Condiciones justas y desarrollo para nuestros colaboradores.' }
 ];
 ---
 
-<section id="sostenibilidad" class="relative overflow-hidden">
-  <div class="relative h-[70vh] min-h-[600px] flex items-center">
-    <div class="absolute inset-0" data-parallax="0.25">
-      <img src={bgImage} alt="Vista aérea fundo con reservorio de agua" class="w-full h-full object-cover" loading="lazy"/>
-    </div>
-    <div class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/60 to-navy-950/40"></div>
-    <div class="absolute inset-0 bg-grain mix-blend-overlay pointer-events-none"></div>
-
-    <div class="relative max-w-7xl mx-auto px-5 md:px-8 lg:px-12 w-full">
-      <div class="max-w-2xl lg:max-w-3xl reveal">
-        <span class="section-label !text-olive-400">Agricultura responsable</span>
-        <h2 class="font-display text-4xl md:text-6xl lg:text-7xl font-semibold text-white mb-6 md:mb-8 leading-tight text-balance">
-          Producir hoy,<br/>
-          <span class="text-olive-400 italic">pensando en el mañana.</span>
-        </h2>
-        <p class="text-lg md:text-xl text-white/80 font-light leading-relaxed mb-10 max-w-xl">
-          En Agro Norte Corp trabajamos con prácticas sostenibles que protegen nuestros recursos naturales y aseguran un futuro mejor para las próximas generaciones.
-        </p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-2xl">
-          {sustainabilityItems.slice(0, 3).map((item, i) => (
-            <div
-              class="reveal-scale flex items-start gap-3 p-4 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 hover:bg-white/10 transition-colors duration-500"
-              data-delay={200 + i * 100}
-            >
-              <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-olive-500/20 text-olive-400 flex items-center justify-center flex-shrink-0">
-                <Fragment set:html={item.icon} />
-              </div>
-              <div>
-                <h4 class="text-sm font-bold text-white mb-1">{item.title}</h4>
-                <p class="text-xs text-white/60 font-light leading-snug">{item.desc}</p>
-              </div>
+<section id="sostenibilidad" class="relative section-padding overflow-hidden field-cream">
+  <div class="absolute inset-0 bg-rows pointer-events-none"></div>
+  <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16 grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-12 lg:gap-16 items-center">
+    <div>
+      <SectionHeading
+        align="left"
+        label="Agricultura responsable"
+        title='Producir hoy, <em class="accent">pensando en el mañana</em>'
+        subtitle="En un valle desértico, cada gota cuenta. Por eso trabajamos con reservorios propios, riego tecnificado y prácticas que protegen el suelo y a nuestra gente."
+      />
+      <ul class="mt-10 grid sm:grid-cols-2 gap-3">
+        {items.map((it, i) => (
+          <li class:list={['reveal glass glass-hover rounded-lg p-5', i === items.length - 1 && 'sm:col-span-2']} data-delay={i * 80}>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="icon-tile !w-10 !h-10"><Icon name={it.icon} class="w-5 h-5" /></span>
+              <h3 class="font-bold text-navy-900">{it.title}</h3>
             </div>
-          ))}
+            <p class="text-sm text-navy-700/75 font-light leading-relaxed">{it.text}</p>
+          </li>
+        ))}
+      </ul>
+      <a href="/sostenibilidad" class="btn-primary mt-8 reveal">Nuestro enfoque sostenible <Icon name="arrow" class="w-4 h-4" stroke={2.4} /></a>
+    </div>
+
+    <div class="reveal-right relative">
+      <div class="relative rounded-xl overflow-hidden aspect-[4/5] shadow-glass-lg">
+        <img src={images.headerSostenibilidad} alt="Reservorios de agua y parcelas del fundo" class="w-full h-full object-cover" loading="lazy" />
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent"></div>
+        <div class="absolute left-5 right-5 bottom-5 glass-dark rounded-lg p-5 flex items-center gap-4">
+          <span class="icon-tile-gold"><Icon name="drop" class="w-6 h-6" /></span>
+          <p class="text-white">
+            <span class="block font-semibold">Reservorios propios</span>
+            <span class="block text-sm text-white/65">Agua disponible y controlada en cada campaña</span>
+          </p>
         </div>
+      </div>
+      <div class="hidden md:block absolute -left-10 top-10 w-40 h-40 rounded-xl overflow-hidden border-4 border-white/70 shadow-glass-lg rotate-[-6deg] animate-float-slow">
+        <img src={images.irrigation} alt="" class="w-full h-full object-cover" loading="lazy" />
       </div>
     </div>
   </div>

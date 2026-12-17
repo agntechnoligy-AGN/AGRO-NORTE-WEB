@@ -1,55 +1,30 @@
 ---
 import { resolveImages } from '../lib/media';
-import ProductStage from '../components/ProductStage.astro';
+import { products } from '../data/products';
+import ProductCard from '../components/ProductCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
 
-await resolveImages();
-
-const products = [
-  {
-    name: 'Palta Hass',
-    cutout: '/images/palta-hass.png',
-    tone: 'palta' as const,
-    tagline: 'Sabor y cremosidad premium',
-    description: 'Fruto de piel rugosa y pulpa cremosa, cosechado en su punto para los mercados más exigentes.',
-    href: '/productos/palta-hass',
-    features: [
-      { label: 'Cultivo', desc: 'Cuidado artesanal' },
-      { label: 'Calidad', desc: 'Estándar exportación' },
-      { label: 'Cosecha', desc: 'Punto óptimo' }
-    ]
-  },
-  {
-    name: 'Uva Allison',
-    cutout: '/images/uva-allison.png',
-    tone: 'uva' as const,
-    tagline: 'Dulzura natural del valle',
-    description: 'Racimos uniformes, grano crujiente y dulzor alto. Selección manual, grano a grano.',
-    href: '/productos/uva-allison',
-    features: [
-      { label: 'Variedad', desc: 'Allison' },
-      { label: 'Textura', desc: 'Crujiente' },
-      { label: 'Cosecha', desc: 'Selección manual' }
-    ]
-  }
-];
+const images = await resolveImages(['palta', 'uva']);
 ---
 
-<section id="productos" class="relative section-padding bg-gradient-to-b from-warm-white via-cream-50 to-warm-white overflow-hidden">
-  <div class="max-w-7xl mx-auto px-5 md:px-8 lg:px-12 mb-16 md:mb-20 text-center reveal">
-    <span class="section-label">Nuestros productos</span>
-    <h2 class="section-title mb-6 mx-auto max-w-4xl">
-      Lo mejor de <span class="text-olive-700">nuestra tierra</span>
-    </h2>
-    <p class="section-subtitle mx-auto">
-      Dos cultivos seleccionados, producidos con dedicación y los más altos estándares de calidad para llevar a tu mesa el sabor auténtico del norte del Perú.
-    </p>
-  </div>
+<section id="productos" class="relative section-padding overflow-hidden field-light">
+  <div class="absolute inset-0 bg-rows pointer-events-none"></div>
 
-  <div class="relative max-w-7xl mx-auto px-5 md:px-8 lg:px-12">
-    <div class="grid md:grid-cols-2 gap-6 lg:gap-8">
-      {products.map((product, i) => (
-        <div class={i === 0 ? 'reveal-left' : 'reveal-right'} data-delay={i * 150}>
-          <ProductStage {...product} />
+  <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14 md:mb-16">
+      <SectionHeading
+        align="left"
+        label="Nuestra fruta"
+        title='Dos cultivos. <em class="accent">Un mismo estándar.</em>'
+        subtitle="Palta Hass y uva Allison sembradas, cosechadas y seleccionadas en nuestros propios fundos del norte del Perú."
+      />
+      <a href="/productos" class="btn-outline self-start lg:self-end reveal">Ver todos los productos</a>
+    </div>
+
+    <div class="space-y-6 lg:space-y-8">
+      {products.map((p, i) => (
+        <div class="reveal">
+          <ProductCard product={p} image={images[p.imageKey]} reverse={i === 1} index={i} />
         </div>
       ))}
     </div>

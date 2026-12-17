@@ -1,62 +1,79 @@
 /** @type {import('tailwindcss').Config} */
+// Paleta "campo": navy = verde bosque profundo (textos y fondos oscuros),
+// olive = verde hoja, wheat = trigo / sol, earth = tierra del valle.
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
   theme: {
     extend: {
       colors: {
-        'olive': {
-          50: '#f7f9f2',
-          100: '#ecf3e1',
-          200: '#d7e6c4',
-          300: '#b8d298',
-          400: '#95b76a',
-          500: '#779b4b',
-          600: '#5c7c38',
-          700: '#48612f',
-          800: '#3b4e2a',
-          900: '#334225',
-          950: '#1a2411'
+        olive: {
+          50: '#f3f8ec',
+          100: '#e3f0d2',
+          200: '#c8e2a8',
+          300: '#a6cf77',
+          400: '#86b952',
+          500: '#6a9e37',
+          600: '#527f29',
+          700: '#406423',
+          800: '#355020',
+          900: '#2d441e',
+          950: '#15250c'
         },
-        'earth': {
-          50: '#faf8f5',
-          100: '#f2ede4',
-          200: '#e4d9c7',
-          300: '#d2bea0',
-          400: '#bd9f77',
-          500: '#ad8a5c',
-          600: '#a07850',
-          700: '#866143',
-          800: '#6c4f3a',
-          900: '#584232',
-          950: '#2f2219'
+        navy: {
+          50: '#f1f5f0',
+          100: '#dfe8dc',
+          200: '#c1d3bb',
+          300: '#98b48f',
+          400: '#6c8f63',
+          500: '#4d6f46',
+          600: '#3b5836',
+          700: '#2f462c',
+          800: '#233522',
+          900: '#18271a',
+          950: '#0c1810'
         },
-        'cream': {
-          50: '#fefdf9',
-          100: '#fcf9f0',
-          200: '#f8f1de',
-          300: '#f1e4c2',
-          400: '#e7d09b',
-          500: '#ddbb76'
+        wheat: {
+          50: '#fdf8ea',
+          100: '#faedc8',
+          200: '#f4d98e',
+          300: '#edc35a',
+          400: '#e3ab36',
+          500: '#c98f22',
+          600: '#a66f1b',
+          700: '#845319'
         },
-        'navy': {
-          50: '#f2f5fa',
-          100: '#e1e9f3',
-          200: '#c6d5e8',
-          300: '#9cb6d6',
-          400: '#6b8ebf',
-          500: '#4a6fa5',
-          600: '#3a5788',
-          700: '#30466e',
-          800: '#2a3c5b',
-          900: '#26334c',
-          950: '#151c2e'
+        earth: {
+          50: '#faf7f2',
+          100: '#f2eadc',
+          200: '#e4d4b8',
+          300: '#d2b88d',
+          400: '#bd9a66',
+          500: '#a8804b',
+          600: '#8f683b',
+          700: '#745232',
+          800: '#5d422b',
+          900: '#4b3725',
+          950: '#291d13'
         },
-        'warm-white': '#fdfbf7'
+        cream: {
+          50: '#fdfcf6',
+          100: '#f9f5e8',
+          200: '#f2eacf',
+          300: '#e9dcae',
+          400: '#dcc685',
+          500: '#cfae5e'
+        },
+        'warm-white': '#f7f4ea'
       },
       fontFamily: {
-        'display': ['"Playfair Display"', 'Georgia', 'serif'],
-        'brand': ['Archivo', 'system-ui', 'sans-serif'],
-        'sans': ['Inter', 'system-ui', 'sans-serif']
+        display: ['Archivo', 'system-ui', 'sans-serif'],
+        brand: ['Archivo', 'system-ui', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+      },
+      boxShadow: {
+        glass: '0 10px 40px -12px rgba(12, 24, 16, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.55)',
+        'glass-lg': '0 30px 80px -30px rgba(12, 24, 16, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.5)',
+        'glass-dark': '0 24px 60px -24px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14)'
       },
       animation: {
         'fade-in': 'fadeIn 0.8s ease-out forwards',
@@ -65,14 +82,14 @@ export default {
         'fade-in-left': 'fadeInLeft 0.8s ease-out forwards',
         'fade-in-right': 'fadeInRight 0.8s ease-out forwards',
         'zoom-in-slow': 'zoomInSlow 20s ease-in-out infinite alternate',
-        'float': 'float 6s ease-in-out infinite',
-        'shimmer': 'shimmer 2.5s linear infinite'
+        float: 'float 6s ease-in-out infinite',
+        'float-slow': 'float 9s ease-in-out infinite',
+        shimmer: 'shimmer 2.5s linear infinite',
+        'kenburns': 'kenburns 30s ease-in-out infinite alternate',
+        marquee: 'marquee 40s linear infinite'
       },
       keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' }
-        },
+        fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
         fadeInUp: {
           '0%': { opacity: '0', transform: 'translateY(40px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' }
@@ -89,20 +106,13 @@ export default {
           '0%': { opacity: '0', transform: 'translateX(40px)' },
           '100%': { opacity: '1', transform: 'translateX(0)' }
         },
-        zoomInSlow: {
-          '0%': { transform: 'scale(1)' },
-          '100%': { transform: 'scale(1.1)' }
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-20px)' }
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-1000px 0' },
-          '100%': { backgroundPosition: '1000px 0' }
-        }
+        zoomInSlow: { '0%': { transform: 'scale(1)' }, '100%': { transform: 'scale(1.1)' } },
+        kenburns: { '0%': { transform: 'scale(1.05) translate(0,0)' }, '100%': { transform: 'scale(1.15) translate(-2%, -1%)' } },
+        float: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-16px)' } },
+        shimmer: { '0%': { backgroundPosition: '-1000px 0' }, '100%': { backgroundPosition: '1000px 0' } },
+        marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } }
       }
     }
   },
   plugins: []
-}
+};

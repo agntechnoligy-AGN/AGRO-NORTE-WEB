@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { contactHref, whatsappHref } from '../data/company';
+
+export interface Props {
+  title: string;
+  text: string;
+  image: string;
+  primary?: { label: string; href: string };
+  secondary?: { label: string; href: string; external?: boolean };
+}
+const {
+  title,
+  text,
+  image,
+  primary = { label: 'Contáctanos', href: contactHref },
+  secondary = { label: 'Escríbenos por WhatsApp', href: whatsappHref, external: true }
+} = Astro.props;
+---
+
+<section class="relative px-3 sm:px-5 py-16 md:py-24 field-light">
+  <div class="reveal-scale relative max-w-[1760px] mx-auto rounded-xl overflow-hidden min-h-[440px] flex items-center">
+    <img src={image} alt="" class="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-r from-navy-950/90 via-navy-950/60 to-navy-950/20"></div>
+    <div class="absolute inset-0 bg-rows-light"></div>
+
+    <div class="relative w-full p-6 sm:p-10 md:p-14">
+      <div class="glass-dark rounded-xl p-7 md:p-10 max-w-2xl">
+        <div class="icon-tile-gold mb-6"><Icon name="send" class="w-6 h-6" /></div>
+        <h2 class="font-display text-3xl md:text-5xl font-semibold text-white leading-tight text-balance mb-4" set:html={title} />
+        <p class="text-white/75 text-lg font-light leading-relaxed mb-8">{text}</p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href={primary.href} class="btn-gold">
+            {primary.label}
+            <Icon name="arrow" class="w-4 h-4" stroke={2.4} />
+          </a>
+          <a href={secondary.href} class="btn-glass" target={secondary.external ? '_blank' : undefined} rel={secondary.external ? 'noopener' : undefined}>
+            {secondary.label}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

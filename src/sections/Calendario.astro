@@ -1,0 +1,78 @@
+---
+import { products, months, seasonCells } from '../data/products';
+import SectionHeading from '../components/SectionHeading.astro';
+import Icon from '../components/Icon.astro';
+
+export interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const rows = products.map((p) => ({ ...p, cells: seasonCells(p) }));
+const offer = months.map((_, i) => rows.filter((r) => i >= r.seasonStart && i <= r.seasonEnd).length);
+const bar = { olive: 'linear-gradient(90deg, #86b952, #406423)', grape: 'linear-gradient(90deg, #9b7bc0, #5b3f7d)' };
+---
+
+<section id="calendario" class:list={['relative overflow-hidden field-cream', compact ? 'py-16 md:py-20' : 'section-padding']}>
+  <div class="absolute -top-24 right-0 w-[420px] h-[420px] rounded-full bg-wheat-300/30 blur-3xl pointer-events-none"></div>
+
+  <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16">
+    <div class="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] gap-10 lg:gap-14 items-center">
+      <div>
+        <SectionHeading
+          align="left"
+          label="Calendario de cosecha"
+          title='Planifica tus <em class="accent">programas de compra</em>'
+          subtitle="Ventanas de cosecha en nuestros fundos. Con palta y uva cubrimos ocho meses del año: coordinamos volúmenes y embarques con anticipación."
+        />
+        <div class="mt-8 grid grid-cols-2 gap-3 reveal" data-delay="120">
+          {rows.map((r) => (
+            <a href={`/productos/${r.slug}`} class="glass glass-hover rounded-lg p-4 flex items-center gap-3">
+              <span class="icon-tile !w-11 !h-11"><Icon name={r.accent === 'grape' ? 'grape' : 'avocado'} class="w-5 h-5" /></span>
+              <span>
+                <span class="block font-semibold text-navy-900 leading-tight">{r.name}</span>
+                <span class="block text-sm text-navy-700/70">{r.season}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="reveal-right glass rounded-xl p-5 md:p-8" data-delay="100">
+        <div class="overflow-x-auto scrollbar-hide">
+          <div class="min-w-[560px]">
+            <div class="grid grid-cols-[130px_repeat(12,minmax(0,1fr))] gap-1 mb-3">
+              <span></span>
+              {months.map((m) => (
+                <span class="text-center text-[11px] font-bold uppercase tracking-wider text-navy-700/55">{m}</span>
+              ))}
+            </div>
+            {rows.map((r) => (
+              <div class="grid grid-cols-[130px_repeat(12,minmax(0,1fr))] gap-1 items-center py-3 border-t border-navy-900/5">
+                <span class="font-display text-lg font-semibold text-navy-900 pr-2">{r.name}</span>
+                {r.cells.map((c) => (
+                  <span
+                    class:list={['h-11 flex items-center justify-center', c.first && 'rounded-l-full', c.last && 'rounded-r-full', !c.active && 'rounded-lg bg-navy-900/[0.05]']}
+                    style={c.active ? `background:${bar[r.accent]}` : undefined}
+                  >
+                    {c.first && <Icon name={r.accent === 'grape' ? 'grape' : 'avocado'} class="w-4 h-4 text-white" />}
+                  </span>
+                ))}
+              </div>
+            ))}
+            <div class="grid grid-cols-[130px_repeat(12,minmax(0,1fr))] gap-1 items-center pt-3 border-t border-navy-900/5">
+              <span class="text-xs font-semibold uppercase tracking-wider text-navy-700/60">Oferta</span>
+              {offer.map((n) => (
+                <span class:list={['h-2 rounded-full', n === 2 ? 'bg-wheat-400' : n === 1 ? 'bg-wheat-300/60' : 'bg-navy-900/[0.06]']}></span>
+              ))}
+            </div>
+          </div>
+        </div>
+        <p class="mt-5 flex items-start gap-2 text-sm text-navy-700/65">
+          <Icon name="sun" class="w-4 h-4 mt-0.5 text-wheat-500 shrink-0" />
+          Fechas referenciales: pueden variar según el clima de cada campaña. Confirma disponibilidad con nuestro equipo.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

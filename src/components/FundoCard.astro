@@ -1,0 +1,34 @@
+---
+import Icon from './Icon.astro';
+import type { Fundo } from '../data/fundos';
+
+export interface Props {
+  fundo: Fundo;
+  image: string;
+  tall?: boolean;
+}
+const { fundo: f, image, tall = false } = Astro.props;
+---
+
+<article class:list={['group relative rounded-xl overflow-hidden isolate flex flex-col justify-end', tall ? 'min-h-[560px]' : 'min-h-[460px]']}>
+  <img src={image} alt={`${f.title}, fundo de Agro Norte Corp`} class="absolute inset-0 -z-20 w-full h-full object-cover transition-transform duration-[1800ms] group-hover:scale-110" loading="lazy" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-t from-navy-950/95 via-navy-950/30 to-transparent"></div>
+
+  <span class="absolute top-5 left-5 px-3.5 py-1.5 rounded-md glass-dark text-white text-xs font-bold tracking-[0.22em]">{f.code}</span>
+  <span class="absolute top-5 right-5 w-11 h-11 rounded-md glass-dark text-white flex items-center justify-center transition-transform duration-500 group-hover:rotate-45">
+    <Icon name="arrow" class="w-5 h-5 -rotate-45" />
+  </span>
+
+  <div class="m-3 glass-dark rounded-lg p-5 md:p-6 text-white">
+    <p class="text-[11px] tracking-[0.2em] uppercase font-semibold text-wheat-300 mb-1">Fundo · La Libertad</p>
+    <h3 class="font-display text-3xl md:text-4xl font-semibold mb-3">{f.title}</h3>
+    <div class="flex flex-wrap gap-2 mb-3">
+      {f.crops.map((c) => (
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-olive-500/25 border border-olive-300/30 text-sm font-semibold text-olive-100">
+          <Icon name={c === 'Palta Hass' ? 'avocado' : 'grape'} class="w-3.5 h-3.5" />{c}
+        </span>
+      ))}
+    </div>
+    <p class="text-white/70 font-light text-sm md:text-base leading-relaxed">{f.desc}</p>
+  </div>
+</article>

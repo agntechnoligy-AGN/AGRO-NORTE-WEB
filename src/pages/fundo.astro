@@ -1,135 +1,110 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import GlassCTA from '../components/GlassCTA.astro';
+import FundoCard from '../components/FundoCard.astro';
+import Icon from '../components/Icon.astro';
 import { resolveImages } from '../lib/media';
-const images = await resolveImages();
+import { fundos } from '../data/fundos';
 
-const headerImg = images.headerFundo;
-
-const fundos = [
-  {
-    code: 'DJ01',
-    title: 'Don Jorge 1',
-    img: images.greenFields,
-    desc: 'Campo con producción combinada de palta Hass y uva de mesa para exportación.',
-    crops: [
-      { name: 'Palta', icon: '🥑' },
-      { name: 'Uva', icon: '🍇' }
-    ]
-  },
-  {
-    code: 'DJ02',
-    title: 'Don Jorge 2',
-    img: images.vineyard,
-    desc: 'Segundo fundo con palta y uva, operado con el mismo estándar de calidad y trazabilidad.',
-    crops: [
-      { name: 'Palta', icon: '🥑' },
-      { name: 'Uva', icon: '🍇' }
-    ]
-  },
-  {
-    code: 'DJ03',
-    title: 'Don Jorge 3',
-    img: images.avocadoOrchard,
-    desc: 'Fundo dedicado exclusivamente a palta Hass, con huertos seleccionados de alta calidad.',
-    crops: [
-      { name: 'Palta', icon: '🥑' }
-    ]
-  }
-];
+const images = await resolveImages([
+  'headerFundo', 'greenFields', 'vineyard', 'avocadoOrchard', 'farmAerial',
+  'gallery1', 'gallery2', 'gallery3', 'gallery4', 'gallery5', 'gallery6', 'irrigation', 'tractor'
+]);
 
 const facts = [
-  { label: 'Ubicación', value: 'La Libertad, Perú' },
-  { label: 'Fundos', value: 'Don Jorge 1, 2 y 3' },
-  { label: 'Cultivos', value: 'Palta Hass y Uva Allison' },
-  { label: 'Operación', value: 'Todo el año' }
+  { icon: 'map' as const, label: 'Ubicación', value: 'La Libertad, Perú' },
+  { icon: 'mountain' as const, label: 'Fundos', value: 'Don Jorge 1, 2 y 3' },
+  { icon: 'leaf' as const, label: 'Cultivos', value: 'Palta Hass y Uva Allison' },
+  { icon: 'drop' as const, label: 'Agua', value: 'Reservorios propios y goteo' }
+];
+
+const gallery = [
+  { src: images.gallery1, cls: 'md:col-span-2 md:row-span-2', label: 'Reservorios del fundo' },
+  { src: images.gallery2, cls: '', label: 'Parcelas al pie de los cerros' },
+  { src: images.gallery3, cls: '', label: 'Huerto de palta' },
+  { src: images.gallery4, cls: 'md:col-span-2', label: 'Cuadrantes de cultivo' },
+  { src: images.gallery5, cls: '', label: 'El valle' },
+  { src: images.irrigation, cls: '', label: 'Reservorio' },
+  { src: images.tractor, cls: 'md:col-span-2', label: 'Campos en producción' }
 ];
 ---
 
-<BaseLayout title="Nuestro Fundo | Agro Norte Corp" description="Conoce el fundo de Agro Norte Corp en La Libertad: campos de palta, viñedos, riego tecnificado y maquinaria moderna.">
+<BaseLayout title="Nuestros Fundos | Agro Norte Corp" description="Los fundos Don Jorge 1, 2 y 3 de Agro Norte Corp en La Libertad, Perú: huertos de palta Hass, viñedos de uva Allison y riego tecnificado.">
   <PageHeader
-    eyebrow="Nuestro fundo"
+    eyebrow="Nuestros fundos"
     title="Recorre nuestros campos"
-    subtitle="Donde la naturaleza y la tecnología se encuentran para producir lo mejor del norte del Perú."
-    bgImage={headerImg}
+    subtitle="Entre los cerros y el desierto del norte, el riego tecnificado convierte la arena en huertos de palta y viñedos."
+    bgImage={images.headerFundo}
+    stats={[
+      { value: '3 fundos', label: 'Don Jorge 1, 2 y 3' },
+      { value: '2 cultivos', label: 'Palta y uva' },
+      { value: 'Goteo', label: 'Riego tecnificado' },
+      { value: 'Todo el año', label: 'Operación' }
+    ]}
   />
 
-  <section class="relative section-padding overflow-hidden bg-gradient-to-b from-warm-white to-cream-100">
-    <div class="max-w-7xl mx-auto px-5 md:px-8 lg:px-12">
-      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-20 md:mb-28">
-        <div class="reveal">
-          <span class="section-label">El corazón de Agro Norte</span>
-          <h2 class="section-title mb-6">Un fundo diseñado para la excelencia</h2>
-          <p class="section-subtitle mb-8">
-            Nuestro fundo combina clima ideal, suelos fértiles e infraestructura moderna. Cada zona está pensada para maximizar calidad, trazabilidad y sostenibilidad.
-          </p>
-          <div class="grid sm:grid-cols-2 gap-4">
-            {facts.map((f) => (
-              <div class="p-5 rounded-2xl bg-white border border-navy-900/5 shadow-md">
-                <p class="text-xs uppercase tracking-wider text-olive-700 font-bold mb-1">{f.label}</p>
-                <p class="font-display text-xl font-bold text-navy-900">{f.value}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div class="reveal-right" data-delay="100">
-          <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-navy-900/10 aspect-[4/3]">
-            <img src={fundos[0].img} alt="Vista del fundo Agro Norte Corp" class="w-full h-full object-cover" loading="lazy"/>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center mb-12 md:mb-16 reveal">
-        <span class="section-label">Nuestros fundos</span>
-        <h2 class="section-title mx-auto max-w-3xl">Don Jorge 1, 2 y 3</h2>
-      </div>
-
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mb-20">
-        {fundos.map((z, i) => (
-          <article class="reveal-scale group relative rounded-[2rem] overflow-hidden shadow-xl shadow-navy-900/10 hover:-translate-y-2 hover:shadow-2xl transition-all duration-700" data-delay={i * 60}>
-            <div class="relative aspect-[4/3] overflow-hidden">
-              <img src={z.img} alt={z.title} class="w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-110" loading="lazy"/>
-              <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-950/45 to-navy-950/10"></div>
-              <div class="absolute top-5 left-5 right-5 flex items-start justify-between">
-                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-xs tracking-[0.22em] font-bold">
-                  {z.code}
-                </span>
-                <div class="flex -space-x-2">
-                  {z.crops.map((crop) => (
-                    <span class="w-10 h-10 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center text-xl">
-                      {crop.icon}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div class="absolute bottom-0 left-0 right-0 p-5 md:p-7 text-white">
-                <p class="text-xs tracking-[0.18em] uppercase font-semibold text-olive-300 mb-2">Fundo {z.code}</p>
-                <h3 class="font-display text-3xl font-bold mb-4">{z.title}</h3>
-                <div class="flex flex-wrap gap-2 mb-4">
-                  {z.crops.map((crop) => (
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-olive-500/25 border border-olive-200/30 text-sm font-semibold text-olive-100">
-                      <span>{crop.icon}</span>
-                      {crop.name}
-                    </span>
-                  ))}
-                </div>
-                <p class="text-white/80 font-light text-sm md:text-base">{z.desc}</p>
+  <section class="relative section-padding overflow-hidden field-light">
+    <div class="absolute inset-0 bg-rows pointer-events-none"></div>
+    <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div>
+        <SectionHeading align="left" label="El corazón de Agro Norte" title='Un fundo pensado <em class="accent">para la calidad</em>' subtitle="Clima del norte peruano, suelos trabajados y agua administrada desde reservorios propios. Cada zona está pensada para la calidad, la trazabilidad y el cuidado del recurso." />
+        <dl class="mt-10 grid sm:grid-cols-2 gap-3">
+          {facts.map((f, i) => (
+            <div class="reveal glass rounded-xl p-5 flex gap-4 items-center" data-delay={i * 80}>
+              <span class="icon-tile"><Icon name={f.icon} class="w-6 h-6" /></span>
+              <div class="flex flex-col">
+                <dt class="order-1 text-xs uppercase tracking-[0.16em] text-olive-700 font-bold">{f.label}</dt>
+                <dd class="order-2 font-semibold text-navy-900">{f.value}</dd>
               </div>
             </div>
-          </article>
-        ))}
+          ))}
+        </dl>
       </div>
-
-      <div class="reveal-scale p-8 md:p-12 rounded-3xl bg-gradient-to-br from-olive-700 via-olive-800 to-olive-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
-        <div class="max-w-2xl text-center md:text-left">
-          <h3 class="font-display text-3xl md:text-4xl font-bold mb-3">¿Quieres visitar nuestro fundo?</h3>
-          <p class="text-white/80 font-light text-lg">Coordina una visita o solicita más información sobre nuestras operaciones de campo.</p>
+      <div class="reveal-right relative rounded-xl overflow-hidden aspect-[4/3] shadow-glass-lg">
+        <img src={images.farmAerial} alt="Vista aérea del fundo con reservorios y parcelas" class="w-full h-full object-cover" loading="lazy" />
+        <div class="absolute left-4 bottom-4 glass-dark rounded-lg px-5 py-3 text-white text-sm flex items-center gap-2">
+          <Icon name="map" class="w-4 h-4 text-wheat-300" /> Vista aérea real del fundo
         </div>
-        <a href="/contacto" class="inline-flex items-center gap-2 px-8 py-4 bg-white text-olive-800 font-bold uppercase tracking-wider text-sm hover:bg-olive-100 hover:-translate-y-1 transition-all duration-500">
-          Solicitar visita
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-        </a>
       </div>
     </div>
   </section>
+
+  <section class="relative section-padding overflow-hidden bg-navy-950 text-white">
+    <div class="absolute inset-0 field-dark"></div>
+    <div class="absolute inset-0 bg-rows-light pointer-events-none"></div>
+    <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16">
+      <SectionHeading dark align="left" label="Nuestros fundos" title='Don Jorge <em class="accent-gold">1, 2 y 3</em>' />
+      <div class="mt-12 grid md:grid-cols-3 gap-5">
+        {fundos.map((f, i) => (
+          <div class="reveal" data-delay={i * 100}>
+            <FundoCard fundo={f} image={images[f.imageKey]} tall />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="relative section-padding overflow-hidden field-cream">
+    <div class="absolute inset-0 bg-rows pointer-events-none"></div>
+    <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16">
+      <SectionHeading align="left" label="Galería" title='Imágenes <em class="accent">del fundo</em>' subtitle="Tomas aéreas reales de nuestros campos en La Libertad." />
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 auto-rows-[200px] md:auto-rows-[240px] gap-3">
+        {gallery.map((g, i) => (
+          <figure class:list={['reveal group relative overflow-hidden rounded-lg', g.cls]} data-delay={i * 60}>
+            <img src={g.src} alt={g.label} class="w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-110" loading="lazy" />
+            <figcaption class="absolute left-3 bottom-3 glass-dark rounded-md px-3 py-1.5 text-white text-xs font-semibold opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">{g.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <GlassCTA
+    title='¿Quieres <em class="accent-gold">visitar el fundo</em>?'
+    text="Coordina una visita o solicita información sobre nuestras operaciones de campo."
+    image={images.gallery2}
+    primary={{ label: 'Solicitar visita', href: '/contacto?asunto=visita' }}
+  />
 </BaseLayout>

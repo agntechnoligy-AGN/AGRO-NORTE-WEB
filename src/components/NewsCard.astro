@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import type { NewsItem } from '../data/news';
+
+export interface Props {
+  item: NewsItem;
+  image: string;
+}
+const { item, image } = Astro.props;
+---
+
+<article class="group glass glass-hover rounded-xl overflow-hidden flex flex-col h-full">
+  <div class="relative aspect-[16/10] overflow-hidden m-2 rounded-lg">
+    <img src={image} alt="" class="w-full h-full object-cover transition-transform duration-[1500ms] group-hover:scale-110" loading="lazy" />
+    <span class="absolute top-3 left-3 px-3 py-1 rounded-md glass-dark text-white text-[11px] font-bold tracking-[0.14em] uppercase">{item.tag}</span>
+  </div>
+  <div class="flex-1 flex flex-col px-6 pb-6 pt-3">
+    <p class="flex items-center gap-2 text-xs text-navy-700/60 font-medium mb-3">
+      <Icon name="calendar" class="w-4 h-4 text-olive-600" /> {item.date}
+    </p>
+    <h3 class="font-display text-xl md:text-2xl font-semibold text-navy-900 leading-snug mb-3 group-hover:text-olive-700 transition-colors">{item.title}</h3>
+    <p class="text-navy-700/75 font-light leading-relaxed flex-1">{item.excerpt}</p>
+  </div>
+</article>

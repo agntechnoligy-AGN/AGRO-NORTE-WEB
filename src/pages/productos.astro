@@ -1,141 +1,129 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import ProductStage from '../components/ProductStage.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ProductCard from '../components/ProductCard.astro';
+import GlassCTA from '../components/GlassCTA.astro';
+import Icon from '../components/Icon.astro';
+import Calendario from '../sections/Calendario.astro';
 import { resolveImages } from '../lib/media';
-const images = await resolveImages();
+import { products } from '../data/products';
 
-const headerImg = images.headerProductos;
+const images = await resolveImages(['headerProductos', 'palta', 'uva', 'gallery4']);
 
-const paltaFeatures = [
-  { label: 'Variedad', value: 'Hass Premium' },
-  { label: 'Origen', value: 'La Libertad, Perú' },
-  { label: 'Cosecha', value: 'Abril - Agosto' },
-  { label: 'Brix (dulzor)', value: 'Medio - Alto' },
-  { label: 'Textura', value: 'Cremosa, untuosa' },
-  { label: 'Calibres', value: '12, 14, 16, 18, 20, 22, 24' },
-  { label: 'Mercados', value: 'EU, EE.UU., Asia' }
-];
-
-const uvaFeatures = [
-  { label: 'Variedad', value: 'Allison' },
-  { label: 'Origen', value: 'La Libertad, Perú' },
-  { label: 'Cosecha', value: 'Enero - Abril' },
-  { label: 'Brix (dulzor)', value: 'Alto' },
-  { label: 'Textura', value: 'Crujiente y firme' },
-  { label: 'Característica', value: 'Sin semilla' },
-  { label: 'Mercados', value: 'EU, EE.UU., Asia' }
-];
-
-const beneficios = [
-  { icon: '🥑', title: 'Palta Hass', items: ['Omega 3 y 6 saludables', 'Más de 20 vitaminas y minerales', 'Alto contenido de fibra', 'Grasas monoinsaturadas buenas'] },
-  { icon: '🍇', title: 'Uva Allison', items: ['Antioxidantes naturales', 'Resveratrol (piel)', 'Vitaminas K, C, B6', 'Energía natural y fructosa'] }
+const formatos = [
+  { icon: 'box' as const, title: 'Presentación a medida', text: 'Coordinamos calibre, empaque y etiquetado según tu mercado.' },
+  { icon: 'snow' as const, title: 'Cadena de frío', text: 'Pre-enfriamiento y cámaras controladas antes del embarque.' },
+  { icon: 'clipboard' as const, title: 'Lote trazable', text: 'Cada caja vinculada a su fundo, parcela y fecha de cosecha.' },
+  { icon: 'ship' as const, title: 'Embarque coordinado', text: 'Programamos fechas de despacho con anticipación por campaña.' }
 ];
 ---
 
-<BaseLayout title="Productos | Agro Norte Corp" description="Palta Hass y Uva Allison de Agro Norte Corp. Producción peruana de exportación.">
+<BaseLayout title="Productos | Agro Norte Corp" description="Palta Hass y uva Allison de Agro Norte Corp: fichas técnicas, calibres, temporadas y exportación desde La Libertad, Perú.">
   <PageHeader
-    eyebrow="Nuestros Productos"
+    eyebrow="Nuestros productos"
     title="Lo mejor de nuestra tierra"
-    subtitle="Palta Hass y Uva Allison. Calidad de exportación cultivada con dedicación en el norte del Perú."
-    bgImage={headerImg}
+    subtitle="Palta Hass y uva Allison con calidad de exportación, cultivadas en nuestros propios fundos del norte del Perú."
+    bgImage={images.headerProductos}
+    stats={[
+      { value: 'Palta Hass', label: 'Abril – Agosto' },
+      { value: 'Uva Allison', label: 'Enero – Abril' },
+      { value: '12 – 24', label: 'Calibres de palta' },
+      { value: '3 fundos', label: 'Origen propio' }
+    ]}
   />
 
-  <section class="relative section-padding bg-gradient-to-b from-warm-white via-cream-50 to-warm-white">
-    <div class="max-w-7xl mx-auto px-5 md:px-8 lg:px-12">
-      <div class="grid md:grid-cols-2 gap-8 lg:gap-10 mb-20">
-        <article class="reveal">
-          <ProductStage
-            name="Palta Hass"
-            cutout="/images/palta-hass.png"
-            tone="palta"
-            tagline="La variedad rey del mercado internacional"
-            description="Piel rugosa que oscurece al madurar, pulpa cremosa y sabor equilibrado. Cultivada en el clima del norte del Perú."
-            href="/productos/palta-hass"
-            features={[
-              { label: 'Textura', desc: 'Cremosa' },
-              { label: 'Cosecha', desc: 'Abril – Agosto' },
-              { label: 'Calibres', desc: '12 a 24' },
-              { label: 'Mercados', desc: 'EU, EE.UU., Asia' }
-            ]}
-          />
-          <div class="mt-5 p-6 md:p-10 bg-white rounded-3xl shadow-xl shadow-navy-900/5">
-            <p class="text-navy-700/80 font-light leading-relaxed mb-8 text-lg">
-              Nuestra palta Hass se distingue por su piel rugosa color morado oscuro al madurar, su pulpa cremosa de color verde intenso y su sabor equilibrado. Cultivada en terrenos con clima ideal.
-            </p>
-            <div class="grid sm:grid-cols-2 gap-4">
-              {paltaFeatures.map(f => (
-                <div class="flex items-center justify-between p-4 rounded-xl bg-olive-50/60 border border-olive-100">
-                  <span class="text-xs md:text-sm font-semibold text-navy-800 uppercase tracking-wide">{f.label}</span>
-                  <span class="text-sm md:text-base font-bold text-olive-700 text-right">{f.value}</span>
-                </div>
-              ))}
-            </div>
+  <section class="relative section-padding overflow-hidden field-light">
+    <div class="absolute inset-0 bg-rows pointer-events-none"></div>
+    <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16">
+      <SectionHeading label="Catálogo" title='Dos cultivos, <em class="accent">una sola exigencia</em>' subtitle="Cada fruta tiene su ficha: origen, temporada, calibres y destino de exportación." />
+      <div class="mt-14 space-y-6 lg:space-y-8">
+        {products.map((p, i) => (
+          <div class="reveal">
+            <ProductCard product={p} image={images[p.imageKey]} reverse={i === 1} index={i} />
           </div>
-        </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-        <article class="reveal-right" data-delay="100">
-          <ProductStage
-            name="Uva Allison"
-            cutout="/images/uva-allison.png"
-            tone="uva"
-            tagline="Dulzor, firmeza y calidad de exportación"
-            description="Cosechada en el punto óptimo para un racimo uniforme, grano crujiente y dulzor alto en cada envío."
-            href="/productos/uva-allison"
-            features={[
-              { label: 'Textura', desc: 'Crujiente' },
-              { label: 'Cosecha', desc: 'Enero – Abril' },
-              { label: 'Carácter', desc: 'Sin semilla' },
-              { label: 'Mercados', desc: 'EU, EE.UU., Asia' }
-            ]}
-          />
-          <div class="mt-5 p-6 md:p-10 bg-white rounded-3xl shadow-xl shadow-navy-900/5">
-            <p class="text-navy-700/80 font-light leading-relaxed mb-8 text-lg">
-              Producimos uva Allison de alta calidad, cosechada en el punto óptimo de maduración para garantizar dulzor y textura crujiente en cada envío.
-            </p>
-            <div class="grid sm:grid-cols-2 gap-4">
-              {uvaFeatures.map(f => (
-                <div class="flex items-center justify-between p-4 rounded-xl bg-earth-50/60 border border-earth-200">
-                  <span class="text-xs md:text-sm font-semibold text-navy-800 uppercase tracking-wide">{f.label}</span>
-                  <span class="text-sm md:text-base font-bold text-earth-800 text-right">{f.value}</span>
-                </div>
+  <!-- Comparativa técnica -->
+  <section class="relative section-padding overflow-hidden bg-navy-950 text-white">
+    <img src={images.gallery4} alt="" class="absolute inset-0 w-full h-full object-cover opacity-30" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950 via-navy-950/80 to-navy-950"></div>
+    <div class="absolute inset-0 bg-rows-light pointer-events-none"></div>
+    <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16">
+      <SectionHeading dark label="Ficha técnica" title='Comparativa <em class="accent-gold">de producto</em>' subtitle="Los datos clave de cada cultivo, uno al lado del otro." />
+      <div class="mt-14 reveal glass-dark rounded-xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[620px] text-left">
+            <thead>
+              <tr class="border-b border-white/10">
+                <th class="p-5 md:p-6 text-xs uppercase tracking-[0.2em] text-white/50 font-semibold">Característica</th>
+                {products.map((p) => (
+                  <th class="p-5 md:p-6">
+                    <span class="flex items-center gap-3">
+                      <span class="font-display text-2xl font-semibold">{p.name}</span>
+                    </span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {products[0].specs.map((s, i) => (
+                <tr class="border-b border-white/5 last:border-0 hover:bg-white/[0.03] transition-colors">
+                  <td class="p-5 md:px-6 text-sm font-semibold text-wheat-200">{s.label}</td>
+                  <td class="p-5 md:px-6 text-white/85">{s.value}</td>
+                  <td class="p-5 md:px-6 text-white/85">{products[1].specs[i]?.value}</td>
+                </tr>
               ))}
-            </div>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Calendario compact />
+
+  <!-- Servicio de exportación -->
+  <section class="relative section-padding overflow-hidden field-light">
+    <div class="absolute inset-0 bg-rows pointer-events-none"></div>
+    <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16">
+      <SectionHeading label="Servicio al importador" title='Del huerto <em class="accent">a tu almacén</em>' />
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {formatos.map((f, i) => (
+          <div class="reveal glass glass-hover rounded-xl p-7" data-delay={i * 80}>
+            <span class="icon-tile mb-6"><Icon name={f.icon} class="w-6 h-6" /></span>
+            <h3 class="font-bold text-lg text-navy-900 mb-2">{f.title}</h3>
+            <p class="text-navy-700/75 font-light leading-relaxed">{f.text}</p>
           </div>
-        </article>
+        ))}
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6 lg:gap-8 mb-14">
-        {beneficios.map((b, i) => (
-          <div class={`${i === 0 ? 'reveal' : 'reveal-right'} p-8 md:p-10 rounded-3xl border border-navy-900/5 bg-white`} data-delay="100">
-            <div class="text-5xl mb-5">{b.icon}</div>
-            <h3 class="font-display text-3xl font-bold text-navy-900 mb-6">Beneficios {b.title}</h3>
-            <ul class="space-y-3">
-              {b.items.map(it => (
-                <li class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-olive-600 mt-1 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
-                  <span class="text-navy-700/90 font-light">{it}</span>
+      <div class="mt-14 grid md:grid-cols-2 gap-5">
+        {products.map((p, i) => (
+          <div class="reveal glass rounded-xl p-7 md:p-9" data-delay={i * 100}>
+            <div class="flex items-center gap-4 mb-6">
+              <h3 class="font-display text-3xl font-semibold text-navy-900">El fruto: {p.name}</h3>
+            </div>
+            <ul class="grid sm:grid-cols-2 gap-3">
+              {p.notes.map((n) => (
+                <li class="flex items-start gap-2.5 text-navy-800">
+                  <span class="mt-0.5 w-5 h-5 rounded-full bg-olive-500 text-white flex items-center justify-center shrink-0"><Icon name="check" class="w-3 h-3" stroke={3} /></span>
+                  {n}
                 </li>
               ))}
             </ul>
           </div>
         ))}
       </div>
-
-      <div class="reveal p-8 md:p-12 rounded-3xl bg-gradient-to-br from-olive-700 via-olive-800 to-olive-900 text-white shadow-2xl shadow-olive-900/30">
-        <div class="max-w-2xl">
-          <h3 class="font-display text-3xl md:text-4xl font-bold mb-3">Sembramos y exportamos</h3>
-          <p class="text-white/80 font-light text-lg">Cada cultivo tiene su ficha: origen, temporada y destino de exportación.</p>
-        </div>
-        <div class="mt-8 flex flex-col sm:flex-row gap-3">
-          <a href="/productos/palta-hass" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-olive-800 font-bold uppercase tracking-wider text-sm hover:bg-olive-100 hover:-translate-y-1 transition-all duration-500">
-            Detalles Palta Hass
-          </a>
-          <a href="/productos/uva-allison" class="inline-flex items-center justify-center gap-2 px-8 py-4 border border-white/40 text-white font-bold uppercase tracking-wider text-sm hover:bg-white/10 hover:-translate-y-1 transition-all duration-500">
-            Detalles Uva Allison
-          </a>
-        </div>
-      </div>
     </div>
   </section>
+
+  <GlassCTA
+    title='¿Listo para tu <em class="accent-gold">próximo pedido</em>?'
+    text="Cuéntanos producto, calibre, volumen y destino. Te enviamos disponibilidad por campaña."
+    image={images.palta}
+  />
 </BaseLayout>

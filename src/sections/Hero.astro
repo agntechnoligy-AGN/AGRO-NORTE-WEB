@@ -1,186 +1,153 @@
 ---
 import { heroVideoUrl, resolveImages } from '../lib/media';
-const images = await resolveImages(['hero', 'heroVideo']);
+import Icon from '../components/Icon.astro';
 
+const images = await resolveImages(['hero']);
 const heroPoster = images.hero || '/images/hero-video-poster.jpg';
 const heroVideo = heroVideoUrl;
+
+const facts = [
+  { title: 'Palta Hass', text: 'Cosecha abril – agosto' },
+  { title: 'Uva Allison', text: 'Cosecha enero – abril' },
+  { title: '3 fundos propios', text: 'Don Jorge 1, 2 y 3' },
+  { title: 'Exportación', text: 'Europa, EE.UU. y Asia' }
+];
 ---
 
-<section id="inicio" class="relative w-full h-screen overflow-hidden bg-navy-950">
+<section id="inicio" class="relative w-full min-h-[100svh] overflow-hidden bg-navy-950 flex flex-col">
   <div id="hero-media" class="absolute inset-0">
-    <div id="hero-image-wrap" class="absolute inset-0 bg-navy-950">
-      {heroVideo ? (
-        <video
-          id="hero-video"
-          class="absolute inset-0 w-full h-full object-cover transition-opacity duration-[1400ms] ease-in-out"
-          autoplay
-          muted
-          playsinline
-          preload="metadata"
-          poster={heroPoster}
+    {heroVideo ? (
+      <video
+        id="hero-video"
+        class="absolute inset-0 w-full h-full object-cover transition-opacity duration-[1400ms] ease-in-out"
+        autoplay
+        muted
+        playsinline
+        preload="metadata"
+        poster={heroPoster}
+      >
+        <source src={heroVideo} type="video/mp4" />
+      </video>
+    ) : (
+      <img src={heroPoster} alt="" class="absolute inset-0 w-full h-full object-cover" loading="eager" />
+    )}
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/60 via-navy-950/20 to-navy-950/90"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-navy-950/75 via-navy-950/25 to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 flex-1 flex items-center">
+    <div id="hero-inner" class="w-full max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16 pt-32 pb-10">
+      <div class="max-w-3xl">
+        <h1
+          class="hero-title font-display text-[2.75rem] sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold leading-[0.98] tracking-[-0.04em] text-white animate-fade-in-up"
+          style="animation-delay: 0.3s; animation-fill-mode: both;"
         >
-          <source src={heroVideo} type="video/mp4" />
-        </video>
-      ) : (
-        <img
-          src={heroPoster}
-          alt="Agro Norte Corp S.A.C."
-          class="absolute inset-0 w-full h-full object-cover"
-          loading="eager"
-        />
-      )}
-    </div>
-    <div class="absolute inset-0 bg-gradient-to-b from-navy-950/35 via-navy-950/15 to-navy-950/55 pointer-events-none"></div>
-  </div>
+          Cultivando un<br />
+          <span class="hero-title-accent">mejor futuro.</span>
+        </h1>
+        <span class="mt-7 block h-px w-24 bg-gradient-to-r from-wheat-300 to-transparent animate-fade-in-up" style="animation-delay: 0.4s; animation-fill-mode: both;" aria-hidden="true"></span>
 
-  <div id="hero-content" class="relative z-10 h-full flex flex-col items-center justify-center text-center px-5 md:px-8 will-change-transform">
-    <div id="hero-inner" class="max-w-5xl">
-      <h1
-        id="hero-title"
-        class="font-brand text-[clamp(1.05rem,4vw,3.35rem)] font-bold text-white mb-6 md:mb-8 whitespace-nowrap tracking-[0.06em] uppercase leading-none animate-fade-in-up"
-        style="animation-delay: 0.4s; animation-fill-mode: both;"
-      >
-        Agro<span class="text-olive-400"> Norte</span> Corp S.A.C.
-      </h1>
+        <p
+          class="mt-6 text-base md:text-lg text-white/75 font-light leading-relaxed max-w-lg animate-fade-in-up"
+          style="animation-delay: 0.5s; animation-fill-mode: both;"
+        >
+          Producimos palta Hass y uva Allison de calidad de exportación en nuestros propios fundos del valle de La Libertad, Perú.
+        </p>
 
-      <p
-        id="hero-tagline"
-        class="text-xl md:text-2xl lg:text-3xl font-light text-white/90 mb-4 md:mb-6 text-balance animate-fade-in-up"
-        style="animation-delay: 0.6s; animation-fill-mode: both;"
-      >
-        Cultivamos calidad. <span class="font-display italic">Producimos futuro.</span>
-      </p>
-
-      <div
-        id="hero-sub"
-        class="flex items-center justify-center gap-2 md:gap-4 mb-12 md:mb-16 text-white/70 text-sm md:text-base tracking-[0.15em] uppercase font-medium animate-fade-in-up"
-        style="animation-delay: 0.8s; animation-fill-mode: both;"
-      >
-        <span>Palta Hass</span>
-        <span class="w-1 h-1 rounded-full bg-olive-400"></span>
-        <span>Uva Allison</span>
-        <span class="w-1 h-1 rounded-full bg-olive-400"></span>
-        <span>Agricultura sostenible</span>
+        <div
+          class="mt-10 flex flex-col sm:flex-row gap-3 animate-fade-in-up"
+          style="animation-delay: 0.7s; animation-fill-mode: both;"
+        >
+          <a href="/productos" class="btn-gold !py-4 !px-8">
+            Ver nuestros productos
+            <Icon name="arrow" class="w-4 h-4" stroke={2.4} />
+          </a>
+          <a href="/fundo" class="btn-glass !py-4 !px-8">
+            Conocer los fundos
+          </a>
+        </div>
       </div>
-
     </div>
   </div>
 
-  <a
-    href="#productos"
-    class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center text-white/70 hover:text-white transition-colors cursor-pointer group animate-fade-in"
-    style="animation-delay: 1.4s; animation-fill-mode: both;"
-    aria-label="Desplazarse hacia abajo"
-  >
-    <svg class="w-5 h-5 animate-float" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-    </svg>
-  </a>
-
-  <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-warm-white to-transparent z-10 pointer-events-none"></div>
+  <div class="relative z-10 w-full max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16 pb-8 md:pb-10 animate-fade-in-up" style="animation-delay: 0.9s; animation-fill-mode: both;">
+    <ul class="glass-dark rounded-xl grid grid-cols-2 lg:grid-cols-4 divide-white/10 lg:divide-x overflow-hidden">
+      {facts.map((f, i) => (
+        <li class:list={['px-4 py-5 md:px-7 md:py-6', i < 2 && 'border-b border-white/10 lg:border-b-0', i % 2 === 0 && 'border-r border-white/10 lg:border-r-0']}>
+          <span class="block font-display text-base md:text-xl font-bold tracking-tight text-white leading-tight">{f.title}</span>
+          <span class="mt-1.5 block text-[13px] md:text-[15px] text-white/75 leading-snug">{f.text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>
 
+<style>
+  .hero-title {
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+  }
+  .hero-title-accent {
+    background: linear-gradient(100deg, #f6dc94 0%, #edc35a 45%, #d9a53a 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 4px 24px rgba(0, 0, 0, 0.3));
+  }
+</style>
+
 <script>
-  const heroMedia = document.getElementById('hero-media');
-  const heroInner = document.getElementById('hero-inner');
-  const heroSection = document.getElementById('inicio');
   const heroVideo = document.getElementById('hero-video') as HTMLVideoElement | null;
+  const heroInner = document.getElementById('hero-inner');
 
-  // Priorizar calidad: cargar y reproducir a resolución nativa (sin scale CSS que emborrona)
   if (heroVideo) {
-    heroVideo.setAttribute('playsinline', '');
-    heroVideo.setAttribute('webkit-playsinline', '');
     heroVideo.loop = false;
-    heroVideo.style.transform = 'translateZ(0)';
-    heroVideo.style.backfaceVisibility = 'hidden';
-
-    const tryPlay = () => {
-      heroVideo.play().catch(() => {});
-    };
+    const tryPlay = () => heroVideo.play().catch(() => {});
     if (heroVideo.readyState >= 2) tryPlay();
-    else {
-      heroVideo.addEventListener('loadeddata', tryPlay, { once: true });
-      heroVideo.addEventListener('canplay', tryPlay, { once: true });
-    }
+    else heroVideo.addEventListener('canplay', tryPlay, { once: true });
 
-    // Loop suave: fundido a oscuro y reinicio (sin corte brusco)
+    // Reinicio suave: fundido y vuelta al inicio, sin corte brusco
     const FADE_MS = 1400;
-    const LEAD_S = 1.5;
     let fading = false;
-
-    function softRestart() {
+    const softRestart = () => {
       if (fading) return;
       fading = true;
       heroVideo.style.opacity = '0';
       window.setTimeout(() => {
-        try {
-          heroVideo.currentTime = 0.05;
-        } catch {
-          /* ignore seek errors */
-        }
+        try { heroVideo.currentTime = 0.05; } catch { /* ignore */ }
         heroVideo.play().catch(() => {});
         requestAnimationFrame(() => {
           heroVideo.style.opacity = '1';
-          window.setTimeout(() => {
-            fading = false;
-          }, FADE_MS + 80);
+          window.setTimeout(() => { fading = false; }, FADE_MS + 80);
         });
       }, FADE_MS);
-    }
-
+    };
     heroVideo.addEventListener('timeupdate', () => {
       if (fading || !Number.isFinite(heroVideo.duration) || heroVideo.duration <= 0) return;
-      if (heroVideo.duration - heroVideo.currentTime <= LEAD_S) softRestart();
+      if (heroVideo.duration - heroVideo.currentTime <= 1.5) softRestart();
     });
-
     heroVideo.addEventListener('ended', softRestart);
   }
 
-  function heroScrollEffect() {
-    const scrolled = window.scrollY;
-    const windowHeight = window.innerHeight;
-    if (heroSection) heroSection.style.height = windowHeight + 'px';
+  let raf: number | null = null;
+  window.addEventListener('scroll', () => {
+    if (raf != null || !heroInner) return;
+    raf = requestAnimationFrame(() => {
+      const p = Math.min(window.scrollY / (window.innerHeight * 0.6), 1);
+      heroInner.style.opacity = String(1 - p * 0.9);
+      heroInner.style.transform = `translate3d(0, ${-window.scrollY * 0.2}px, 0)`;
+      raf = null;
+    });
+  }, { passive: true });
 
-    const progress = Math.min(scrolled / (windowHeight * 0.45), 1);
-    const eased = 1 - Math.pow(1 - progress, 3);
-
-    // Solo parallax suave (sin scale): el scale CSS degrada la nitidez del video
-    if (heroMedia) {
-      heroMedia.style.transform = 'translate3d(0, ' + (scrolled * 0.08) + 'px, 0)';
-    }
-    if (heroInner) {
-      const contentOpacity = Math.max(0, 1 - eased * 1.2);
-      const contentY = -scrolled * 0.35;
-      heroInner.style.opacity = contentOpacity.toString();
-      heroInner.style.transform = 'translate3d(0, ' + contentY + 'px, 0)';
-    }
-  }
-
-  let rafId: number | null = null;
-  function onScroll() {
-    if (rafId == null) {
-      rafId = requestAnimationFrame(function() {
-        heroScrollEffect();
-        rafId = null;
-      });
-    }
-  }
-
-  heroScrollEffect();
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', heroScrollEffect, { passive: true });
-
-  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
-    anchor.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
       if (!href || href === '#') return;
       const target = document.querySelector(href);
       if (!target) return;
       e.preventDefault();
-      window.scrollTo({
-        top: target.offsetTop,
-        behavior: 'smooth'
-      });
+      target.scrollIntoView({ behavior: 'smooth' });
     });
   });
 </script>

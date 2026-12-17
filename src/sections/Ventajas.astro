@@ -1,0 +1,68 @@
+---
+import { resolveImages } from '../lib/media';
+import Icon from '../components/Icon.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+
+const images = await resolveImages(['farmAerial']);
+
+const ventajas = [
+  { icon: 'home' as const, title: 'Origen directo', text: 'Somos productores. La fruta sale de nuestro propio fundo, sin intermediarios entre el campo y tu compra.' },
+  { icon: 'clipboard' as const, title: 'Trazabilidad por lote', text: 'Cada envío se identifica desde el huerto o viñedo de origen hasta su destino.' },
+  { icon: 'filter' as const, title: 'Selección y calibres', text: 'Cosecha manual y clasificación por calibre, piel, firmeza y sanidad antes del empaque.' },
+  { icon: 'snow' as const, title: 'Cadena de frío', text: 'Pre-enfriamiento y frío continuo desde el fundo hasta el puerto para conservar la calidad.' }
+];
+
+const facts = [
+  { value: '2', label: 'Cultivos de exportación', sub: 'Palta Hass · Uva Allison' },
+  { value: '3', label: 'Fundos propios', sub: 'Don Jorge 1, 2 y 3' },
+  { value: '12–24', label: 'Calibres de palta', sub: 'Clasificación por fruto' },
+  { value: '8', label: 'Meses de cosecha', sub: 'De enero a agosto' }
+];
+---
+
+<section id="ventajas" class="relative section-padding overflow-hidden bg-navy-950 text-white">
+  <img src={images.farmAerial} alt="" class="absolute inset-0 w-full h-full object-cover opacity-40" loading="lazy" />
+  <div class="absolute inset-0 bg-gradient-to-b from-navy-950 via-navy-950/70 to-navy-950"></div>
+  <div class="absolute inset-0 bg-rows-light pointer-events-none"></div>
+
+  <div class="relative max-w-[1760px] mx-auto px-5 md:px-10 xl:px-16">
+    <div class="grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] gap-12 lg:gap-16 items-start">
+      <div class="lg:sticky lg:top-32">
+        <SectionHeading
+          dark
+          align="left"
+          label="Para importadores"
+          title='Compra <em class="accent-gold">desde el origen</em>'
+          subtitle="Trabajar con el productor significa saber de qué huerto viene cada caja, cuándo se cosechó y cómo viajó."
+        />
+        <div class="mt-8 flex flex-wrap gap-3 reveal" data-delay="150">
+          <a href="/nosotros" class="btn-gold">Conócenos <Icon name="arrow" class="w-4 h-4" stroke={2.4} /></a>
+          <a href="/proceso" class="btn-glass">Ver el proceso</a>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 md:gap-5">
+        {ventajas.map((v, i) => (
+          <article class:list={['reveal glass-dark glass-hover rounded-xl p-7 md:p-8', i % 2 === 1 && 'sm:translate-y-10']} data-delay={i * 90}>
+            <div class="flex items-center justify-between mb-8">
+              <span class="icon-tile"><Icon name={v.icon} class="w-6 h-6" /></span>
+              <span class="font-display text-4xl text-white/15">0{i + 1}</span>
+            </div>
+            <h3 class="text-xl font-bold mb-2">{v.title}</h3>
+            <p class="text-white/65 font-light leading-relaxed">{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <dl class="mt-20 md:mt-28 glass-dark rounded-xl grid grid-cols-2 lg:grid-cols-4 overflow-hidden">
+      {facts.map((f, i) => (
+        <div class:list={['reveal flex flex-col p-6 md:p-8 border-white/10', i % 2 === 1 && 'border-l', i > 0 && 'lg:border-l', i > 1 && 'border-t lg:border-t-0']} data-delay={i * 80}>
+          <dt class="order-2 text-sm font-semibold text-white mt-3">{f.label}</dt>
+          <dd class="order-1 font-display text-5xl md:text-6xl font-semibold text-wheat-300 leading-none">{f.value}</dd>
+          <dd class="order-3 text-xs text-white/45 font-light mt-1">{f.sub}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
